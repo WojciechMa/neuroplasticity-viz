@@ -279,6 +279,24 @@ The model rheobase at ×1 (95 pA) lies midway between the last silent step (90 p
 - **Task 3 (leak perturbation):** in both models leak mainly sets the rheobase, roughly in proportion to $g_L$, and so shifts the f-I curve sideways. Its effect on the gain depends on the model: in the LIF, doubling or halving $g_L$ changes the slope by about 26 to 39 %; in the HH-type model the change is at most about 7 % for E and +13 % to −10 % for I.
 - **Main conclusion:** in our models, the lower leak of I cells does not by itself reproduce their steeper f-I curve. In the HH-type model the gain is set mainly by K conductances, so the E/I difference more likely involves K-channel properties. This is a model-based hypothesis: the simulations perturb one fitted cell per group and do not show activity-dependent plasticity in the recorded cells.
 
+- **Hypothesis:** 
+We have investigated current leak related to K2P two-pore domain potassium channel. Considering the result that the firing rate of L cell more increased rapidly when current was increased compared with E cell, we assume that the more relative channel which can explain it are Kv channels or Kir channels among them since those are associated with timing of firing. There are N-type inactivation and C-type inactivation, which is slower than N-type inactivation(Bett et al., 2011).
+Therefore, one of the most possible hypotheses is this: L cell has more N-type inactivation rather than C-type so rapid inactivation after activation can happen while E cell has mainly C-type inactivation.
+
+-**Contribution and reflection of each of us:**
+Nanako Ono: Hypothesis, which can explain the result
+  Searching the characteristics of E-cells, I-cells and K channel  during considering a hypothesis, I have learnt the category (excitatory or inhibitory) is classified based on how it affects another neuron. Contrary to my expectation, inhibitory neuron doesn’t necessarily mean the neuron itself unlikely tend to fire. Which means, being likely affected by another neuron and affecting likely to another neuron are distinct characteristics. 
+  The f-I curves reveal that I-cells have a higher resistance to firing than E-cells, and that once they begin to fire vigorously, they tend toward an inactive state. The differences between E-cells and I-cells are rooted in the specific types of K+ channels present; these channels vary in terms of their activation thresholds, as well as the timing of their activity whether they function before, during, or after the firing event. That makes neural function more diverse and flexible to adjust depending on brain state or sudden stimulation. 
+  Just as genetic information was treated as a label in this instance, I also learned that because a cell’s genetic information plays a role in neurotransmission, functional deficits—such as those affecting hearing or resulting in disease which can also be linked to genetics.
+  Some characteristics and molecular structures of K channels have only recently been discovered, and since not everything about them is fully understood, it is possible that there are unseen factors at play even if our hypothesis turns out to be incorrect.
+
+
+
+
+-**Which points we used AI:**
+
+
+
 ## Reproduce
 
 From `assignment/`:
@@ -298,3 +316,4 @@ pytest
 - Sorensen S. A., Gouwens N. W., Wang Y. et al. (2026). Connecting single-cell transcriptomes to projectomes in the mouse visual cortex. *Nature*, doi:10.1038/s41586-026-10424-8 (volume and pages to be added). Earlier preprint: bioRxiv doi:10.1101/2023.11.25.568393.
 - Pospischil M. et al. (2008). Minimal Hodgkin-Huxley type models for different classes of cortical and thalamic neurons. *Biological Cybernetics* 99, 427-441.
 - Holt G. R. & Koch C. (1997). Shunting inhibition does not have a divisive effect on firing rates. *Neural Computation* 9, 1001-1013.
+- Bett, G. C. L., Dinga-Madou, I., Zhou, Q., Bondarenko, V. E., & Rasmusson, R. L. (2011). A model of the interaction between N-type and C-type inactivation in Kv1.4 channels. *Biophysical Journal, 100*(1), 11–21. https://doi.org/10.1016/j.bpj.2010.11.011
