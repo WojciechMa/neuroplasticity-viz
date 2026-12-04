@@ -1,6 +1,6 @@
 # f-I curves of excitatory and inhibitory neurons, and a leak-conductance perturbation in models
 
-This is our report for Assignment 14* (computational). Sections 1 to 3 follow the three tasks in order, and section 4 sums them up. The details of our methods and choices are in [plan.md](plan.md). All numbers and figures come from the scripts in [scripts/](../scripts/), run in order 01 to 04.
+This is our report for Assignment 14* (computational). Sections 1 to 3 follow the three tasks in order, and section 4 sums them up. Section 5 gives our hypothesis, section 6 our contributions and reflections, and section 7 where we used AI. The details of our methods and choices are in [plan.md](plan.md). All numbers and figures come from the scripts in [scripts/](../scripts/), run in order 01 to 04.
 
 ## 1. Task 1: Patch-seq cells with both electrophysiology and transcriptomic data
 
@@ -240,7 +240,7 @@ The model rheobase at ×1 (95 pA) lies midway between the last silent step (90 p
 
 ### 3.3 Hodgkin-Huxley-type model (Na, K and M channels)
 
-- **Model:** single compartment with Na and delayed-rectifier K channels (Traub-type kinetics) and a slow M-type K current, from the minimal cortical models of Pospischil et al. 2008. Templates: "regular spiking" for E, "fast spiking" for I. Channel densities are scaled to the cell's membrane area.
+- **Model:** single compartment with Na and delayed-rectifier K channels (Traub-type kinetics) and a slow M-type K current, from the minimal cortical models of Pospischil et al. 2008. Templates: "regular spiking" for E, "fast spiking" for I. Channel densities are scaled to the cell's membrane area. The fast-spiking template is an approximation for the I cells: only 7 of the 50 are Pvalb (the classic fast-spiking type), most are Sst, and the I representative is a Sncg cell.
 - **Fit:** grid search over the kinetic offset $V_T$ and $\bar g_M$; the other kinetics and densities come from the literature, so absolute rates are approximate.
 
 | | Template | $V_T$ (mV) | $\bar g_M$ (nS) | RMSE (Hz) |
@@ -258,6 +258,7 @@ The model rheobase at ×1 (95 pA) lies midway between the last silent step (90 p
 | Na $\bar g_{Na}$ | E 95 → 65 pA, I 90 → 70 pA | E 0.221 → 0.159 Hz/pA, I 0.273 → 0.185 Hz/pA |
 | Delayed-rectifier K $\bar g_K$ | unchanged (80 pA) | E 0.137 → 0.233 Hz/pA, I 0.167 → 0.282 Hz/pA |
 
+- **Resolution:** rheobase is read off a 5-pA current grid, so equal values mean "within 5 pA". On a 0.5-pA grid the leak row is E 44 → 155.5 pA and I 44.5 → 157 pA: the two cells' rheobases are similar but not identical.
 - **Leak:** shifts the curve sideways. Rheobase scales almost proportionally, while the gain barely changes (E) or changes modestly (I, from +13 % to −10 %).
 - **Na and K (for comparison):** Na acts mainly near threshold; delayed-rectifier K leaves rheobase unchanged and changes the gain.
 
@@ -271,37 +272,61 @@ The model rheobase at ×1 (95 pA) lies midway between the last silent step (90 p
   - At the level of group medians the I cells have about 20 % less leak than the E cells (the two representative cells differ by about 40 %, see 3.1). In the models, 0.75 × $g_L$ lowers rheobase by about 20 to 25 % and raises the slope by 12 to 21 % (LIF) or under 10 % (HH-type).
   - The data instead show the same rheobase and a slope about 40 % higher.
   - In the HH-type model a slope difference of that size needs different K-channel properties (delayed-rectifier K and M current), which fits the deeper post-spike trough of the I cells.
+- **The rheobase points the same way:** from passive properties alone, rheobase ≈ $(V_{thr}-V_{rest})/R_{in}$. The I cells rest about 4 mV closer to threshold and leak less, so this estimate is about 30 % lower for them (group medians 194 vs 273 pA; only the ratio matters, because the membrane is not passive near threshold and the absolute values overestimate rheobase in both groups). Their measured rheobase is not lower (110 vs 100 pA), which suggests that currents other than leak, for example K currents active below threshold, delay firing in the I cells.
 
 ## 4. Summary
 
 - **Task 1 (data):** 100 Allen Patch-seq cells from mouse visual cortex (50 E, 50 I) with both a current-clamp recording and a t-type; 1-s current steps; all cells pass QC.
 - **Task 2 (E/I f-I curves):** E and I cells start firing at the same current (rheobase 100 vs 110 pA), but I cells have a steeper f-I curve (0.248 vs 0.175 Hz/pA), a higher input resistance, a shorter time constant and a deeper post-spike trough. The direction is the same in the newer-protocol cells alone. After Bonferroni correction only input resistance, time constant and trough remain significant in the full sample, and nothing in the newer-protocol subset; with a 5 % false discovery rate correction the slope difference remains significant in both. E and I cells come from different datasets, so class is partly confounded with dataset.
 - **Task 3 (leak perturbation):** in both models leak mainly sets the rheobase, roughly in proportion to $g_L$, and so shifts the f-I curve sideways. Its effect on the gain depends on the model: in the LIF, doubling or halving $g_L$ changes the slope by about 26 to 39 %; in the HH-type model the change is at most about 7 % for E and +13 % to −10 % for I.
-- **Main conclusion:** in our models, the lower leak of I cells does not by itself reproduce their steeper f-I curve. In the HH-type model the gain is set mainly by K conductances, so the E/I difference more likely involves K-channel properties. This is a model-based hypothesis: the simulations perturb one fitted cell per group and do not show activity-dependent plasticity in the recorded cells.
+- **Main conclusion:** in our models, the lower leak of I cells does not by itself reproduce their steeper f-I curve. In the HH-type model the gain is set mainly by K conductances, so the E/I difference more likely involves K-channel properties. The rheobase gives the same hint: from their passive properties the I cells should start firing at about 30 % less current than the E cells, but they do not. The I model uses a fast-spiking template, although most I cells are Sst. This is a model-based hypothesis: the simulations perturb one fitted cell per group and do not show activity-dependent plasticity in the recorded cells.
 
-- **Hypothesis:** 
-We have investigated current leak related to K2P two-pore domain potassium channel. Considering the result that the firing rate of L cell more increased rapidly when current was increased compared with E cell, we assume that the more relative channel which can explain it are Kv channels or Kir channels among them since those are associated with timing of firing. There are N-type inactivation and C-type inactivation, which is slower than N-type inactivation(Bett et al., 2011).
-Therefore, one of the most possible hypotheses is this: L cell has more N-type inactivation rather than C-type so rapid inactivation after activation can happen while E cell has mainly C-type inactivation.
+## 5. Hypothesis
 
--**Contribution and reflection of each of us:**
-Nanako Ono: Hypothesis, which can explain the result
-  Searching the characteristics of E-cells, I-cells and K channel  during considering a hypothesis, I have learnt the category (excitatory or inhibitory) is classified based on how it affects another neuron. Contrary to my expectation, inhibitory neuron doesn’t necessarily mean the neuron itself unlikely tend to fire. Which means, being likely affected by another neuron and affecting likely to another neuron are distinct characteristics. 
-  The f-I curves reveal that I-cells have a higher resistance to firing than E-cells, and that once they begin to fire vigorously, they tend toward an inactive state. The differences between E-cells and I-cells are rooted in the specific types of K+ channels present; these channels vary in terms of their activation thresholds, as well as the timing of their activity whether they function before, during, or after the firing event. That makes neural function more diverse and flexible to adjust depending on brain state or sudden stimulation. 
-  Just as genetic information was treated as a label in this instance, I also learned that because a cell’s genetic information plays a role in neurotransmission, functional deficits—such as those affecting hearing or resulting in disease which can also be linked to genetics.
-  Some characteristics and molecular structures of K channels have only recently been discovered, and since not everything about them is fully understood, it is possible that there are unseen factors at play even if our hypothesis turns out to be incorrect.
+We have investigated current leak related to K2P two-pore domain potassium channel. Considering the result that the firing rate of I cell more increased rapidly when current was increased compared with E cell, we assume that the more relative channel which can explain it are Kv channels or Kir channels among them since those are associated with timing of firing. There are N-type inactivation and C-type inactivation, which is slower than N-type inactivation (Bett et al., 2011).
+Therefore, one of the most possible hypotheses is this: I cell has more N-type inactivation rather than C-type so rapid inactivation after activation can happen while E cell has mainly C-type inactivation.
 
-  Maciej Mąkosa: wrote the first set of hypotheses, found the Patch-seq data sources and cell labels, reviewed Wojtek's report v2 (checking numbers and statistics), prepared the fixes in report v3, and uploaded it to GitHub.
-  I expected this course to be about general thinking on neuroplasticity, not strict modelling. It turned out to be a mix of artificial intelligence and biology, close to AI in medicine and biology. Building simple neuron models showed me how a neuron's firing can be described with a few parameters, and how changing one of them, like the leak, shifts the response. In our models, more leak mainly moved the rheobase (the smallest current that makes the cell fire), while the steepness of the f-I curve depended more on potassium channels. I did not expect that, and I learned it by running the models and not from a textbook. But a simulation is still a simulation. However carefully we fit it, I do not think any model will match what a real brain does. The other surprise was the recordings. I thought we would work with plain numbers, but the recordings of the neurons firing are the evidence itself, and the way we show them changes what a reader can see. I also learned how easy it is to claim too much. Our excitatory and inhibitory cells came from different datasets, cells from the same mouse are not independent, and after correcting for multiple tests only some differences held up. So our models only suggest an explanation, and one fitted cell per group is not enough to say what really differs between the two cell types. Finally, working on code together through GitHub was new for me.
+## 6. Contributions and reflections
 
+### Nanako Ono
 
+**Contribution:** Hypothesis, which can explain the result.
 
+**Reflection:** Searching the characteristics of E-cells, I-cells and K channel  during considering a hypothesis, I have learnt the category (excitatory or inhibitory) is classified based on how it affects another neuron. Contrary to my expectation, inhibitory neuron doesn’t necessarily mean the neuron itself unlikely tend to fire. Which means, being likely affected by another neuron and affecting likely to another neuron are distinct characteristics.
 
--**Which points we used AI:**
+The f-I curves reveal that I-cells have a higher resistance to firing than E-cells, and that once they begin to fire vigorously, they tend toward an inactive state. The differences between E-cells and I-cells are rooted in the specific types of K+ channels present; these channels vary in terms of their activation thresholds, as well as the timing of their activity whether they function before, during, or after the firing event. That makes neural function more diverse and flexible to adjust depending on brain state or sudden stimulation.
 
-  Maciej Mąkosa: (1) helped to formulate sentence with research to generating an initial list of seven hypotheses; (2) identifying relevant datasets and providing explanations of recordings, F-I curves, and the models; (3) reviewing report v2, verifying numerical results and statistical calculations using code, and suggesting improvements for report v3, including multiple-comparison wording, limitations, reference updates, and minor language corrections; (4) assisting with the preparation of a draft reflection.
-  My assessment is that the assistant saved considerable time and helped identify genuine inconsistencies, including the Bonferroni statement and the "up to 30%" claim. However, it also initially recommended an unsuitable dataset, which was identified only through independent data verification. Therefore, its numerical results and claims must always be independently reproduced and checked, and its assistance cannot replace our own understanding of the models and analyses.
+Just as genetic information was treated as a label in this instance, I also learned that because a cell’s genetic information plays a role in neurotransmission, functional deficits—such as those affecting hearing or resulting in disease which can also be linked to genetics.
 
+Some characteristics and molecular structures of K channels have only recently been discovered, and since not everything about them is fully understood, it is possible that there are unseen factors at play even if our hypothesis turns out to be incorrect.
 
+### Maciej Mąkosa
+
+**Contribution:** wrote the first set of hypotheses, found the Patch-seq data sources and cell labels, reviewed Wojtek's report v2 (checking numbers and statistics), prepared the fixes in report v3, and uploaded it to GitHub.
+
+**Reflection:** I expected this course to be about general thinking on neuroplasticity, not strict modelling. It turned out to be a mix of artificial intelligence and biology, close to AI in medicine and biology. Building simple neuron models showed me how a neuron's firing can be described with a few parameters, and how changing one of them, like the leak, shifts the response. In our models, more leak mainly moved the rheobase (the smallest current that makes the cell fire), while the steepness of the f-I curve depended more on potassium channels. I did not expect that, and I learned it by running the models and not from a textbook. But a simulation is still a simulation. However carefully we fit it, I do not think any model will match what a real brain does. The other surprise was the recordings. I thought we would work with plain numbers, but the recordings of the neurons firing are the evidence itself, and the way we show them changes what a reader can see. I also learned how easy it is to claim too much. Our excitatory and inhibitory cells came from different datasets, cells from the same mouse are not independent, and after correcting for multiple tests only some differences held up. So our models only suggest an explanation, and one fitted cell per group is not enough to say what really differs between the two cell types. Finally, working on code together through GitHub was new for me.
+
+### Wojciech Majek
+
+**Contribution:** set up the repository; wrote the analysis pipeline ([src/fi_analysis/](../src/fi_analysis/), scripts 01 to 04, tests): data download from DANDI, NWB sweep reading, spike detection, f-I curves, rheobase and slope, E/I classification, the representative-cell choice, and the LIF and HH-type model fits with the leak perturbation; produced the figures; wrote report v1 and v2 (restructured into Task 1 to 3 sections, a summary, and code snippets for the key steps); merged everyone's contributions into the repository.
+
+**Reflection:** *[to be added]*
+
+## 7. Where we used AI
+
+### Maciej Mąkosa
+
+(1) helped to formulate sentence with research to generating an initial list of seven hypotheses; (2) identifying relevant datasets and providing explanations of recordings, F-I curves, and the models; (3) reviewing report v2, verifying numerical results and statistical calculations using code, and suggesting improvements for report v3, including multiple-comparison wording, limitations, reference updates, and minor language corrections; (4) assisting with the preparation of a draft reflection.
+
+My assessment is that the assistant saved considerable time and helped identify genuine inconsistencies, including the Bonferroni statement and the "up to 30%" claim. However, it also initially recommended an unsuitable dataset, which was identified only through independent data verification. Therefore, its numerical results and claims must always be independently reproduced and checked, and its assistance cannot replace our own understanding of the models and analyses.
+
+### Nanako Ono
+
+*[to be added]*
+
+### Wojciech Majek
+
+GitHub Copilot (agent mode in VS Code) for (1) writing and debugging the pipeline code and tests; (2) running the scripts and checking numbers against the outputs (for example, re-running the HH-type model on a finer 0.5-pA grid to confirm that the similar E and I leak rheobases are real and not a copy-paste); (3) drafting and restructuring the report text and code snippets; (4) Git and GitHub housekeeping. *[Own assessment to be added: where it saved time, where it was wrong, what was checked independently.]*
 
 ## Reproduce
 
