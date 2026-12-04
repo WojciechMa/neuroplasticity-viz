@@ -310,7 +310,7 @@ Some characteristics and molecular structures of K channels have only recently b
 
 **Contribution:** set up the repository; wrote the analysis pipeline ([src/fi_analysis/](../src/fi_analysis/), scripts 01 to 04, tests): data download from DANDI, NWB sweep reading, spike detection, f-I curves, rheobase and slope, E/I classification, the representative-cell choice, and the LIF and HH-type model fits with the leak perturbation; produced the figures; wrote report v1 and v2 (restructured into Task 1 to 3 sections, a summary, and code snippets for the key steps); merged everyone's contributions into the repository.
 
-**Reflection:** *[to be added]*
+**Reflection:** I chose this assignment because I like working with data and had never had the opportunity to work with this kind of data. Some of the nomenclature was somewhat new to me, although I should already have known it ("rheobase", t-type names like L5 ET or Sst), and it took me some time to map these terms to their correct meaning. I took responsibility for the analysis pipeline: downloading and preprocessing the data, computing the f-I curves and fitting the models. While preprocessing, I found that aborted recordings were padded with zeros. These zeros were not a real recording, but they looked like a trace without spikes, so I had to mark and drop these sweeps; otherwise the f-I curves would have been wrong. From the models I learned that leak sets how much current a cell needs before it starts firing, while K channels mostly set how quickly its firing rate rises after that.
 
 ## 7. Where we used AI
 
@@ -326,7 +326,7 @@ My assessment is that the assistant saved considerable time and helped identify 
 
 ### Wojciech Majek
 
-GitHub Copilot (agent mode in VS Code) for (1) writing and debugging the pipeline code and tests; (2) running the scripts and checking numbers against the outputs (for example, re-running the HH-type model on a finer 0.5-pA grid to confirm that the similar E and I leak rheobases are real and not a copy-paste); (3) drafting and restructuring the report text and code snippets; (4) Git and GitHub housekeeping. *[Own assessment to be added: where it saved time, where it was wrong, what was checked independently.]*
+GitHub Copilot (agent mode in VS Code) for (1) writing and debugging the pipeline code and tests; (2) running the scripts and checking numbers against the outputs (for example, re-running the HH-type model on a finer 0.5-pA grid to confirm that the similar E and I leak rheobases are real and not a copy-paste); (3) Git and GitHub housekeeping. It saved time when writing the scripts, but it was not always right. For example, it explained the similar rheobase of E and I cells by a more negative resting potential in I cells. This was true only for the two representative cells; the group medians showed the opposite, with I cells resting about 3 mV higher. Its claims therefore had to be checked against the data. For the same reason, I asked it to re-run the HH-type model on a finer grid when the E and I values in the table looked identical.
 
 ## Reproduce
 
