@@ -322,7 +322,7 @@ My assessment is that the assistant saved considerable time and helped identify 
 
 ### Nanako Ono
 
-*[to be added]*
+(1) clarifying the characteristics of K channels.
 
 ### Wojciech Majek
 
