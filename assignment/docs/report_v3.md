@@ -322,7 +322,10 @@ My assessment is that the assistant saved considerable time and helped identify 
 
 ### Nanako Ono
 
-(1) clarifying the characteristics of K channels.
+(1) clarifying the characteristics of cells and K channels.
+I asked GenAI to explain to me about the characteristics and the system those work while I avoid to let it suggest exact answer.
+
+
 
 ### Wojciech Majek
 
